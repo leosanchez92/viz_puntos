@@ -113,14 +113,14 @@
           const { data: puntos, error } = await supabaseClient
             .from("puntos")
             .select("*")
-            .order("fecha", { ascending: false }); // 🌟 Ordena: El más nuevo queda primero
+            .order("created_at", { ascending: false }); // 🌟 Ordena por created_at: el registro más reciente primero
 
           if (error) {
             console.error("Error al obtener los puntos:", error);
             return;
           }
 
-          // Recorremos los puntos usando el índice (index) para identificar al primero
+          // Recorremos los puntos ya ordenados por created_at, así el índice 0 es el último creado
           puntos.forEach((punto, index) => {
             if (punto.geom && punto.geom.coordinates) {
               const [lng, lat] = punto.geom.coordinates;
